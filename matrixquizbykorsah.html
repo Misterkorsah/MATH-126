@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Matrix Quiz By Korsah</title>
+<style>
+body{
+    font-family:Arial,sans-serif;
+    max-width:900px;
+    margin:auto;
+    padding:20px;
+}
+.question{
+    margin-bottom:20px;
+    padding:10px;
+    border:1px solid #ddd;
+}
+button{
+    padding:10px 20px;
+    font-size:18px;
+}
+#timer{
+    color:red;
+    font-size:24px;
+    font-weight:bold;
+}
+#result{
+    margin-top:20px;
+    font-size:22px;
+    font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<h1>Matrix Quiz</h1>
+
+<label>Student Name:</label>
+<input type="text" id="studentName" style="width:300px;padding:8px;"><br><br>
+
+<div id="timer">30:00</div>
+
+<form id="quizForm">
+
+<div class="question">
+<p>1. The order of a matrix with 2 rows and 3 columns is:</p>
+<input type="radio" name="q1" value="A"> A. 3×2<br>
+<input type="radio" name="q1" value="B"> B. 2×3<br>
+<input type="radio" name="q1" value="C"> C. 2×2<br>
+<input type="radio" name="q1" value="D"> D. 3×3
+</div>
+
+<div class="question">
+<p>2. A square matrix has:</p>
+<input type="radio" name="q2" value="A"> A. More rows than columns<br>
+<input type="radio" name="q2" value="B"> B. Equal rows and columns<br>
+<input type="radio" name="q2" value="C"> C. One row<br>
+<input type="radio" name="q2" value="D"> D. One column
+</div>
+
+<div class="question">
+<p>3. Identity matrix of order 2 is:</p>
+<input type="radio" name="q3" value="A"> A. [1 0; 0 1]<br>
+<input type="radio" name="q3" value="B"> B. [0 0; 0 0]<br>
+<input type="radio" name="q3" value="C"> C. [1 1; 1 1]<br>
+<input type="radio" name="q3" value="D"> D. [2 0; 0 2]
+</div>
+
+<div class="question">
+<p>4. Matrices can be added only when they have:</p>
+<input type="radio" name="q4" value="A"> A. Same order<br>
+<input type="radio" name="q4" value="B"> B. Same determinant<br>
+<input type="radio" name="q4" value="C"> C. Same values<br>
+<input type="radio" name="q4" value="D"> D. Same diagonal
+</div>
+
+<div class="question">
+<p>5. The transpose of a matrix is obtained by:</p>
+<input type="radio" name="q5" value="A"> A. Multiplying by 2<br>
+<input type="radio" name="q5" value="B"> B. Swapping rows and columns<br>
+<input type="radio" name="q5" value="C"> C. Finding determinant<br>
+<input type="radio" name="q5" value="D"> D. Inverting the matrix
+</div>
+
+<div class="question">
+<p>6. Determinant of [1 0; 0 1] is:</p>
+<input type="radio" name="q6" value="A"> A. 0<br>
+<input type="radio" name="q6" value="B"> B. 2<br>
+<input type="radio" name="q6" value="C"> C. 1<br>
+<input type="radio" name="q6" value="D"> D. -1
+</div>
+
+<div class="question">
+<p>7. A matrix with determinant 0 is called:</p>
+<input type="radio" name="q7" value="A"> A. Identity<br>
+<input type="radio" name="q7" value="B"> B. Singular<br>
+<input type="radio" name="q7" value="C"> C. Scalar<br>
+<input type="radio" name="q7" value="D"> D. Diagonal
+</div>
+
+<div class="question">
+<p>8. If AB = I, then B is the:</p>
+<input type="radio" name="q8" value="A"> A. Transpose of A<br>
+<input type="radio" name="q8" value="B"> B. Determinant of A<br>
+<input type="radio" name="q8" value="C"> C. Inverse of A<br>
+<input type="radio" name="q8" value="D"> D. Trace of A
+</div>
+
+<div class="question">
+<p>9. Trace of a square matrix is:</p>
+<input type="radio" name="q9" value="A"> A. Sum of main diagonal elements<br>
+<input type="radio" name="q9" value="B"> B. Product of diagonal elements<br>
+<input type="radio" name="q9" value="C"> C. Sum of all elements<br>
+<input type="radio" name="q9" value="D"> D. Determinant
+</div>
+
+<div class="question">
+<p>10. Matrix multiplication is generally:</p>
+<input type="radio" name="q10" value="A"> A. Commutative<br>
+<input type="radio" name="q10" value="B"> B. Not commutative<br>
+<input type="radio" name="q10" value="C"> C. Always impossible<br>
+<input type="radio" name="q10" value="D"> D. Equal to addition
+</div>
+
+<button type="button" onclick="gradeQuiz()">Submit Quiz</button>
+
+</form>
+
+<div id="result"></div>
+<div id="answers"></div>
+
+<script>
+
+let time = 1800;
+
+let timer = setInterval(function(){
+let minutes = Math.floor(time/60);
+let seconds = time%60;
+
+document.getElementById("timer").innerHTML =
+minutes + ":" + (seconds<10?"0":"") + seconds;
+
+time--;
+
+if(time < 0){
+clearInterval(timer);
+gradeQuiz();
+}
+},1000);
+
+function gradeQuiz(){
+
+clearInterval(timer);
+
+const correct = {
+q1:"B",
+q2:"B",
+q3:"A",
+q4:"A",
+q5:"B",
+q6:"C",
+q7:"B",
+q8:"C",
+q9:"A",
+q10:"B"
+};
+
+let score = 0;
+
+for(let q in correct){
+let answer = document.querySelector(`input[name="${q}"]:checked`);
+if(answer && answer.value === correct[q]){
+score++;
+}
+}
+
+let percentage = (score/10)*100;
+
+let name = document.getElementById("studentName").value;
+
+document.getElementById("result").innerHTML =
+`<h2>${name}</h2>
+Score: ${score}/10<br>
+Percentage: ${percentage}%`;
+
+document.getElementById("answers").innerHTML =
+`<h3>Correct Answers</h3>
+1-B<br>
+2-B<br>
+3-A<br>
+4-A<br>
+5-B<br>
+6-C<br>
+7-B<br>
+8-C<br>
+9-A<br>
+10-B`;
+}
+
+</script>
+
+</body>
+</html>
